@@ -533,7 +533,7 @@ static std::recursive_mutex g_settingsMutex;
 static std::vector<ItemFields> g_panelItems;
 
 static ULONG_PTR g_gdiplusToken = 0;
-static std::thread g_uiThread;
+[[clang::no_destroy]] static std::thread g_uiThread;
 static std::atomic<bool> g_unloading{false};
 static HWND g_messageWnd = nullptr;
 static HWND g_panelWnd = nullptr;
@@ -601,8 +601,8 @@ class TaskQueue {
     bool m_stop = false;
 };
 
-static TaskQueue g_backgroundQueue;
-static TaskQueue g_launchQueue;
+[[clang::no_destroy]] static TaskQueue g_backgroundQueue;
+[[clang::no_destroy]] static TaskQueue g_launchQueue;
 
 static std::mutex g_iconMutex;
 static std::unordered_map<std::wstring, HICON> g_iconCache;
@@ -4531,7 +4531,7 @@ static void RefreshPanel() {
     }
 }
 
-static std::thread g_frameThread;
+[[clang::no_destroy]] static std::thread g_frameThread;
 static HANDLE g_frameEvent = nullptr;
 static std::atomic<bool> g_frameWanted{false};
 static std::atomic<bool> g_framePending{false};
