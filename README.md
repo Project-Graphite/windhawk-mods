@@ -1,25 +1,28 @@
 # Windhawk Mods
 
-A Project Graphite collection of native Windows customizations built with
-[Windhawk](https://windhawk.net/).
+Two [Windhawk](https://windhawk.net/) mods that add to the Windows 11 taskbar.
+
+![StackSwitch: a taskbar button that opens a launcher panel](.images/stack-switch.svg)
 
 ## Mods
 
-### TaskTune
+| Mod | What it adds |
+| --- | --- |
+| [StackSwitch](mods/stack-switch/README.md) | A taskbar button that starts and stops a working set of apps, folders, VS Code workspaces, URLs and terminal commands in one action |
+| [TaskTune](mods/tasktune/README.md) | Media controls in the taskbar: track info, album art, per-app volume, session switching and an optional spectrum visualizer |
 
-[TaskTune](mods/tasktune/README.md) embeds customizable media
-controls in the Windows 11 taskbar, including a context-menu entry that opens the playing app or
-starts Spotify, per-app volume, audio-only app support, session switching, Fluent backgrounds,
-multi-monitor placement, and an optional spectrum visualizer.
+![TaskTune: media controls in the taskbar with the player menu open](.images/tasktune.svg)
 
-### StackSwitch
+The pictures above are illustrations, not screenshots.
 
-[StackSwitch](mods/stack-switch/README.md) adds a taskbar panel that starts and stops a configurable working set of applications, folders, editor workspaces, URLs and terminal commands with one action.
+## Install
 
-## Repository layout
+Each mod's folder has its own README with the steps. In short: open Windhawk, choose **Explore**, then **Create a new mod**, paste the mod's `.wh.cpp` file and select **Compile mod**.
 
-Every mod lives at `mods/<mod-id>/` and contains `<mod-id>.wh.cpp` plus a `README.md`. The folder, source filename and Windhawk `@id` must match.
+Both mods run inside `explorer.exe` and support Windows 11 on x86-64 only.
 
-## License
+## Project layout
 
-[MIT](LICENSE).
+Every mod lives at `mods/<mod-id>/` with `<mod-id>.wh.cpp` and a `README.md`. The folder name, source file name and the mod's `@id` match.
+
+Part of [Project Graphite](https://project-graphite.com). Licensed under [MIT](LICENSE).

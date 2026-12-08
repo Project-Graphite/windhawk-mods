@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300" font-family="Segoe UI, Arial, sans-serif">
+<rect width="720" height="300" rx="12" fill="#1b2430"/>
+<rect x="430" y="40" width="250" height="150" rx="10" fill="#202a38" stroke="#33415a"/>
+<text x="450" y="72" font-size="13" fill="#e8eef7">Switch sessions</text>
+<rect x="446" y="84" width="218" height="28" rx="6" fill="#26324a"/><text x="458" y="103" font-size="12" fill="#cfd8e6">Spotify</text>
+<rect x="446" y="118" width="218" height="28" rx="6" fill="#26324a"/><text x="458" y="137" font-size="12" fill="#cfd8e6">Browser</text>
+<rect x="446" y="152" width="218" height="28" rx="6" fill="#0e7bd8"/><text x="458" y="171" font-size="12" fill="#fff">Open media app</text>
+<rect x="0" y="240" width="720" height="60" fill="#10161f"/>
+<rect x="24" y="256" width="28" height="28" rx="6" fill="#26324a"/><rect x="62" y="256" width="28" height="28" rx="6" fill="#26324a"/>
+<rect x="380" y="248" width="270" height="44" rx="8" fill="#26324a"/>
+<rect x="388" y="254" width="32" height="32" rx="5" fill="#0e7bd8"/>
+<text x="430" y="268" font-size="12" font-weight="600" fill="#e8eef7">Track title</text><text x="430" y="283" font-size="11" fill="#8fa0ba">Artist</text>
+<polygon points="566,258 566,282 584,270" fill="#e8eef7"/>
+<polygon points="600,258 600,282 618,270" fill="#e8eef7"/><rect x="620" y="258" width="3" height="24" fill="#e8eef7"/>
+<g fill="#0e7bd8"><rect x="636" y="268" width="3" height="8"/><rect x="641" y="262" width="3" height="14"/></g>
+<path d="M515 190 L515 244" stroke="#0e7bd8" stroke-width="2" stroke-dasharray="4 3"/>
+</svg>
+
