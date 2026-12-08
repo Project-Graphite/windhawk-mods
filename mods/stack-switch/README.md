@@ -12,7 +12,7 @@ It supports applications, folders, URLs, Visual Studio Code workspaces, and comm
 - Per-item delays, a global launch stagger and wait-for-exit behavior
 - Graceful reverse-order shutdown with an optional force close
 - Optional profile launch after signing in
-- Eight taskbar placements, a global hotkey and an optional tray icon
+- Seven taskbar placements, a global hotkey and an optional tray icon
 - Dark and light panel themes that follow the Windows app theme
 
 The button uses a layered child window of the taskbar rather than XAML injection, avoiding fragile Windows symbol resolution. The complete settings reference is embedded in the source and appears on Windhawk's **Details** tab after installation.
@@ -23,3 +23,4 @@ The button uses a layered child window of the taskbar rather than XAML injection
 2. Open Windhawk and choose **Explore** → **Create a new mod**.
 3. Copy [`stack-switch.wh.cpp`](stack-switch.wh.cpp) into the editor.
 4. Select **Compile mod**.
+
