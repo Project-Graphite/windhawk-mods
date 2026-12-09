@@ -1,8 +1,29 @@
-# Windhawk Mods documentation
+# Windhawk Mods
 
-Windhawk Mods is a collection of [Windhawk](https://windhawk.net/) mods for the Windows 11 taskbar: StackSwitch, a launcher that starts and stops a working set, and TaskTune, a media player with per-app volume. Each mod is one `.wh.cpp` file that you compile inside Windhawk.
+Windhawk Mods is a collection of Windhawk mods for the Windows 11 taskbar, each delivered as a single `.wh.cpp` source file that is compiled inside Windhawk.
 
-- [Getting started](getting-started.md): install a mod and what to know before you do.
-- [Repository conventions](repository-conventions.md): the folder layout, the metadata a mod must carry and the CI check.
+## Capabilities
 
-Each mod has its own docs: StackSwitch and TaskTune.
+- StackSwitch: a taskbar launcher that starts and stops a working set.
+- TaskTune: a taskbar media player with per-app volume.
+- One folder per mod, with the source file and a README.
+- A CI check that validates each mod's Windhawk metadata.
+
+## At a glance
+
+| Item | Value |
+| :--- | :--- |
+| Platform | Windows 11, x86-64 |
+| Host | [Windhawk](https://windhawk.net/) |
+| Target process | `explorer.exe` |
+| Language | C++ |
+| Licence | MIT |
+| Source | [Project-Graphite/windhawk-mods](https://github.com/Project-Graphite/windhawk-mods) |
+
+## Documentation
+
+- [Mods](mods.md): the mods in the collection and where each one is documented.
+- [Installation](installation.md): requirements, installing, updating and removing a mod.
+- [Development](development.md): repository layout, required metadata and the CI check.
+
+Each mod has its own documentation site: [StackSwitch](https://project-graphite.com/projects/stack-switch/docs) and [TaskTune](https://project-graphite.com/projects/tasktune/docs).
