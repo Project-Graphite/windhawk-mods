@@ -453,28 +453,6 @@ enum ItemMenuCommand : UINT {
     kItemMenuGroupFirst = 200,
     kItemMenuProfileFirst = 400,
 };
-enum SettingsControl : UINT {
-    kSettingsRoot = 100,
-    kSettingsBrowse,
-    kSettingsProfiles,
-    kSettingsTitle,
-    kSettingsHotkey,
-    kSettingsPosition,
-    kSettingsStyle,
-    kSettingsAutoRun,
-    kSettingsTray,
-    kSettingsSecondary,
-    kSettingsCompact,
-    kSettingsConfirm,
-    kSettingsForce,
-};
-enum AppPickerControl : UINT {
-    kPickerSearch = 100,
-    kPickerList,
-    kPickerFile,
-    kPickerFolder,
-    kPickerOther,
-};
 
 struct StackItem {
     std::wstring name;
