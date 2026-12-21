@@ -30,12 +30,12 @@ A source file opens with a `// ==WindhawkMod==` block and closes it with `// ==/
 | `@version` | Yes | |
 | `@author` | Yes | |
 | `@license` | Yes | |
-| `@github`, `@homepage` | No | Used by both current mods |
-| `@include` | No | `explorer.exe` in both mods |
-| `@architecture` | No | `x86-64` in both mods |
+| `@github`, `@homepage` | No | Used by every current mod |
+| `@include` | No | `explorer.exe` in every mod |
+| `@architecture` | No | `x86-64` in every mod |
 | `@compilerOptions` | No | Linker libraries the mod needs |
 
-A `// ==WindhawkModReadme==` block holds the readme shown on the **Details** tab. A mod with options can add a `// ==WindhawkModSettings==` block, which Windhawk shows as the **Settings** tab. TaskTune does this; StackSwitch keeps its settings in its own panel instead.
+A `// ==WindhawkModReadme==` block holds the readme shown on the **Details** tab. A mod with options can add a `// ==WindhawkModSettings==` block, which Windhawk shows as the **Settings** tab. TaskTune and LayoutKeys do this; StackSwitch keeps its settings in its own panel instead.
 
 ## CI check
 

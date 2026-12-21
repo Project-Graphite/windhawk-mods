@@ -7,9 +7,9 @@ A mod is installed by compiling its source file inside Windhawk.
 | Component | Requirement |
 | :--- | :--- |
 | Operating system | Windows 11 |
-| Architecture | x86-64 (both mods declare `@architecture x86-64`) |
+| Architecture | x86-64 (every mod declares `@architecture x86-64`) |
 | Host | [Windhawk](https://windhawk.net/) |
-| Target process | `explorer.exe` (both mods declare `@include explorer.exe`) |
+| Target process | `explorer.exe` (every mod declares `@include explorer.exe`) |
 
 ## Install a mod
 
@@ -22,10 +22,11 @@ A mod is installed by compiling its source file inside Windhawk.
 | :--- | :--- | :--- |
 | StackSwitch | `mods/stack-switch/stack-switch.wh.cpp` | Open the panel from the taskbar button or `Ctrl+Alt+S` and add items. The mod has no Windhawk settings page |
 | TaskTune | `mods/tasktune/tasktune.wh.cpp` | Review the defaults in the **Settings** tab, then enable the mod |
+| LayoutKeys | `mods/layout-keys/layout-keys.wh.cpp` | Set up layouts, monitors and hotkeys in the **Settings** tab |
 
 ## Verify
 
-The readme embedded in each source file appears on Windhawk's **Details** tab once the mod is installed. StackSwitch adds a taskbar button; TaskTune adds a player to the taskbar when media is playing.
+The readme embedded in each source file appears on Windhawk's **Details** tab once the mod is installed. StackSwitch adds a taskbar button; TaskTune adds a player to the taskbar when media is playing; LayoutKeys arranges the windows on the screen under the mouse when `Ctrl+Alt+Shift+3` is pressed.
 
 ## Update
 
@@ -36,4 +37,4 @@ Copy the new source file over the mod's source in Windhawk's editor and select *
 Remove the mod in Windhawk.
 
 > [!NOTE]
-> Both mods run inside `explorer.exe`, the process that draws the taskbar. If a mod conflicts with another taskbar customisation, disable it in Windhawk and restart Explorer before changing settings.
+> All mods run inside `explorer.exe`, the process that draws the taskbar. If a mod conflicts with another taskbar customisation, disable it in Windhawk and restart Explorer before changing settings.
