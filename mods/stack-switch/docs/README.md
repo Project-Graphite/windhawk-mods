@@ -24,7 +24,7 @@ Its configuration lives in its own panel. The mod has no Windhawk settings page.
 | Runtime | Windhawk |
 | Language | C++ (single `.wh.cpp` source file) |
 | Mod ID | `stack-switch` |
-| Version | 2.3.1 |
+| Version | 2.4.2 |
 | Licence | MIT |
 | Storage | Windhawk's per-mod storage |
 | Source | [`mods/stack-switch/stack-switch.wh.cpp`](https://github.com/Project-Graphite/windhawk-mods/blob/main/mods/stack-switch/stack-switch.wh.cpp) |

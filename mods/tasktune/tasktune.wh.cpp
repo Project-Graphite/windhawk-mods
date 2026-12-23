@@ -3288,7 +3288,7 @@ static std::wstring CleanBrowserWindowTitle(const std::wstring& title) {
     std::wstring text = TrimCopy(title);
     static const wchar_t* kSuffixes[] = {
         L" - Google Chrome", L" – Google Chrome",
-        L" - Microsoft​ Edge", L" - Microsoft Edge", L" – Microsoft Edge",
+        L" - Microsoft\u200B Edge", L" - Microsoft Edge", L" – Microsoft Edge",
         L" — Mozilla Firefox", L" - Mozilla Firefox", L" – Mozilla Firefox",
         L" - Brave", L" - Opera", L" - Opera GX", L" - Vivaldi", L" - Chromium",
         L" - LibreWolf", L" — LibreWolf", L" - Zen Browser", L" - Arc",
