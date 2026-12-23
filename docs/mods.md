@@ -4,7 +4,7 @@ The collection contains three mods, each in its own folder under `mods/`.
 
 | Mod | ID | Version | Source | Documentation |
 | :--- | :--- | :--- | :--- | :--- |
-| StackSwitch | `stack-switch` | 2.3.1 | [`mods/stack-switch/stack-switch.wh.cpp`](https://github.com/Project-Graphite/windhawk-mods/blob/main/mods/stack-switch/stack-switch.wh.cpp) | [StackSwitch documentation](https://project-graphite.com/projects/stack-switch/docs) |
+| StackSwitch | `stack-switch` | 2.4.2 | [`mods/stack-switch/stack-switch.wh.cpp`](https://github.com/Project-Graphite/windhawk-mods/blob/main/mods/stack-switch/stack-switch.wh.cpp) | [StackSwitch documentation](https://project-graphite.com/projects/stack-switch/docs) |
 | TaskTune | `tasktune` | 2.4.0 | [`mods/tasktune/tasktune.wh.cpp`](https://github.com/Project-Graphite/windhawk-mods/blob/main/mods/tasktune/tasktune.wh.cpp) | [TaskTune documentation](https://project-graphite.com/projects/tasktune/docs) |
 | LayoutKeys | `layout-keys` | 1.0.0 | [`mods/layout-keys/layout-keys.wh.cpp`](https://github.com/Project-Graphite/windhawk-mods/blob/main/mods/layout-keys/layout-keys.wh.cpp) | [LayoutKeys documentation](https://project-graphite.com/projects/layout-keys/docs) |
 
