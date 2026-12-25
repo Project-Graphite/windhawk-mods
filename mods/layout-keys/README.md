@@ -1,9 +1,13 @@
 # LayoutKeys
 
-Press a keyboard shortcut and LayoutKeys arranges the windows on a screen: side by side, stacked, in
-a grid, or around one large window. Make as many layouts as you like, each with its own shortcut,
-screen and arrangement, and choose which apps go where. Everything is picked from dropdowns on
-Windhawk's **Settings** tab; the only thing you type is an app's name.
+![LayoutKeys: one shortcut puts two windows side by side on a wide screen, another stacks Notepad, File Explorer and Calculator on a tall one](../../.images/layout-keys.svg)
+
+I keep the apps I only glance at on a tall second screen. One shortcut puts them all in their places there, and opens
+the ones that aren't running.
+
+Press a shortcut and LayoutKeys arranges the windows on a screen: side by side, stacked, in a grid, or around one large
+window. Make as many layouts as you like, each with its own shortcut, screen and arrangement, and choose which apps go
+where. Everything is picked from dropdowns on Windhawk's **Settings** tab; the only thing you type is an app's name.
 
 ## Features
 
@@ -70,8 +74,7 @@ A slot with nothing to fill it is left out, and the other windows share its spac
 
 ## Example: a reference screen
 
-On a tall second screen, a notes app on top, a file window in the middle and a calculator at the
-bottom:
+On a tall second screen, a notes app on top, a file window in the middle and a calculator at the bottom:
 
 | Setting | Choice |
 | --- | --- |
@@ -80,8 +83,8 @@ bottom:
 | Number of windows | 3 |
 | Apps | Slot 1 `Notepad`, slot 2 `File Explorer`, slot 3 `Calculator`, each opened when not running |
 
-A second layout on the same screen, with **Number of windows** set to 2 and **Other windows on
-this screen** set to **Minimize them**, gives a two-window view of whatever was used last there.
+A second layout on the same screen, with **Number of windows** set to 2 and **Other windows on this screen** set to
+**Minimize them**, gives a two-window view of whatever was used last there.
 
 ## Good to know
 
