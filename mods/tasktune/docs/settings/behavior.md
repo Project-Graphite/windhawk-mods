@@ -19,7 +19,7 @@ The behavior settings control clicks, mouse wheel actions, hiding rules, the app
 
 ## Click actions
 
-`BehaviorSettings.ClickActionSettings` is a list of rules. Each rule has three fields. Up to 20 rules are read, and reading stops at the first rule with an empty field. A later rule for the same object and click type replaces an earlier one. Combinations with no rule do nothing.
+`BehaviorSettings.ClickActionSettings` is a list of rules. Each rule has three fields. Up to 20 rules are read, and reading stops at the first rule with an empty field. A later rule for the same area and button replaces an earlier one. Combinations with no rule do nothing.
 
 | Field | Type | Values |
 | :--- | :--- | :--- |

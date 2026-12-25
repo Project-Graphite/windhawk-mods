@@ -35,14 +35,14 @@ An item needs a process before it can be closed:
 
 ## Window state
 
-**Window** set to minimized, maximized or hidden applies as written for app, VS Code, File Explorer and URL items.
+**Window** set to minimised, maximised or hidden applies as written for app, VS Code, File Explorer and URL items.
 
-For terminal items, Windows hands every new console to the default terminal (Windows Terminal unless changed), and that host ignores the requested state. Minimized and maximized are therefore applied after the window appears, with two consequences:
+For terminal items, Windows hands every new console to the default terminal (Windows Terminal unless changed), and that host ignores the requested state. Minimised and maximised are therefore applied after the window appears, with two consequences:
 
-- The item gets its own Windows Terminal window instead of joining the shared one, because minimizing a shared window would minimise every tab.
+- The item gets its own Windows Terminal window instead of joining the shared one, because minimising a shared window would minimise every tab.
 - The state is applied a moment after launch, so the window may flicker into view first.
 
-**Hold the launch until it exits** also skips `wt.exe`, which exits as soon as it hands the tab over. The shell is started directly so the wait tracks the shell. It can still open in Windows Terminal when that is the default terminal, and minimized or maximized is then not applied.
+**Hold the launch until it exits** also skips `wt.exe`, which exits as soon as it hands the tab over. The shell is started directly so the wait tracks the shell. It can still open in Windows Terminal when that is the default terminal, and minimised or maximised is then not applied.
 
 ## Sign-in launch
 
