@@ -1,9 +1,13 @@
 # StackSwitch
 
-StackSwitch adds a button to the Windows taskbar for starting and stopping an entire working set.
-Select the items you need, choose **Launch**, and StackSwitch opens them in order. Choose **Close** to shut down that same selection in reverse order.
+![StackSwitch: a taskbar button that opens a panel with a list of apps to start or close together](../../.images/stack-switch.svg)
 
-It supports applications, folders, URLs, Visual Studio Code workspaces, and commands in a terminal or without a visible window. Per-item selections persist across restarts, so optional tools remain off until they are needed.
+One button on my taskbar opens a list of everything I need for work, and one more click starts it all. It closes the
+same way, in reverse order.
+
+Tick the items you need, choose **Launch**, and StackSwitch opens them one after another. It handles applications,
+folders, web pages, Visual Studio Code workspaces and commands, in a terminal or out of sight. It remembers what you
+ticked, so the things you only need sometimes stay off until you want them.
 
 ## Features
 
@@ -23,4 +27,3 @@ The button uses a layered child window of the taskbar rather than XAML injection
 2. Open Windhawk and choose **Explore** → **Create a new mod**.
 3. Copy [`stack-switch.wh.cpp`](stack-switch.wh.cpp) into the editor.
 4. Select **Compile mod**.
-

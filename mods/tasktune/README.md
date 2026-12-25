@@ -1,7 +1,13 @@
 # TaskTune
 
-TaskTune embeds media information and controls directly in the Windows 11
-taskbar. It uses Windows media sessions for playback control and can fall back to active audio sessions for applications that play sound without publishing media metadata.
+![TaskTune: media controls in the taskbar with the player menu open](../../.images/tasktune.svg)
+
+What's playing, and the buttons for it, right in the Windows 11 taskbar. I made it to sit beside
+[StackSwitch](../stack-switch/README.md), and stopped using it when I found a widget by someone else that I liked
+better. It's still here, with all its settings, in case it suits you better than it suited me.
+
+It works with any player that tells Windows what it's playing. For one that doesn't, it can still show the app and its
+volume.
 
 ## Features
 
