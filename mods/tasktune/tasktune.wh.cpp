@@ -578,13 +578,13 @@ TaskTune runs inside `explorer.exe`. If an experimental layout or another taskba
     $description: "Open media app starts this when nothing is playing. Use a URI, executable, full path, or shell:AppsFolder ID. The default opens Spotify."
   - ClickActionSettings:
       - - object: player
-          $name: Object
+          $name: Where
           $options:
           - none:       Nothing
           - player:     Player area
           - album_art:  Album art area
         - click: left_click
-          $name: Click type
+          $name: Button
           $options:
           - none:                Nothing
           - left_click:          Left click
@@ -614,13 +614,13 @@ TaskTune runs inside `explorer.exe`. If an experimental layout or another taskba
     $name: Click Actions
   - MouseWheelActionSettings:
       - - object: player
-          $name: Object
+          $name: Where
           $options:
           - none:       Nothing
           - player:     Player area
           - album_art:  Album art area
         - click: mouse_wheel
-          $name: Mouse type
+          $name: Mouse input
           $options:
           - none:             Nothing
           - mouse_wheel:      Mouse wheel

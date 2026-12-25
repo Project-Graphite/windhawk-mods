@@ -89,7 +89,7 @@ installed.
 | Organise | **Group** | the heading it sits under. The arrow lists the groups you already have |
 | | **On by default** | the toggle's starting state, and what the `All` chip resets it to |
 | | **In profile ...** | one switch per profile |
-| Launch | **Window** | normal, minimized, maximized or hidden - see *Window state* |
+| Launch | **Window** | normal, minimised, maximised or hidden - see *Window state* |
 | | **Wait before starting** | a pause before this item, from 1 second to 1 minute |
 | | **Hold the launch until it exits** | the next item waits for this one to close |
 | | **Launch even when already running** | otherwise a running item is skipped |
@@ -186,8 +186,8 @@ value. Example: an item with `daily, full` comes on for the `daily` chip and the
 ## The panel, button by button
 
 **Taskbar button** - left or right click opens and closes the panel. Its label is
-**Title**, **Button style** picks the icon, the label or both, and **Button
-position** picks where it sits.
+**Title**, **Style** picks the icon, the label or both, and
+**Position** picks where it sits.
 
 **Gear, top right** - opens the Settings page. On the Settings, Add and editor
 pages it becomes a cross that goes back to the list.
@@ -265,8 +265,8 @@ Close works on exactly the same selection as Launch, in reverse order, so the
 things everything else depends on go down last.
 
 It asks each item's windows to close, waits up to 15 seconds, and only terminates
-a process when **Force close** is on. Force close is off by default because it
-loses unsaved work.
+a process when **Force close if it will not shut down** is on. It is off by
+default because it loses unsaved work.
 
 An item needs a process before it can be closed:
 
@@ -277,13 +277,14 @@ An item needs a process before it can be closed:
 * Terminal and background commands need **Process to track** too. A terminal
   running a dev server is usually `node.exe`, for instance, not the shell.
 * An item started as administrator cannot be closed from a normal Explorer, and
-  a console window has nothing to close politely - that one needs **Force close**.
+  a console window has nothing to close politely - that one needs **Force close
+  if it will not shut down**.
 
 ---
 
 ## Placement on the taskbar
 
-**Button position** picks what the button anchors to.
+**Position** picks what the button anchors to.
 
 | Position | Anchors to |
 | --- | --- |
@@ -302,23 +303,23 @@ Windows build stops reporting it, they fall back to the nearest edge.
 
 ## Window state, and where it does not apply
 
-**Window** set to minimized, maximized or hidden works as written for app, VS Code,
+**Window** set to minimised, maximised or hidden works as written for app, VS Code,
 File Explorer and URL items.
 
 For a terminal item it is not that simple. Windows hands every new console to
 whichever terminal is set as the default - Windows Terminal, unless you changed it -
-and that host ignores the requested state entirely. So minimized and maximized on
+and that host ignores the requested state entirely. So minimised and maximised on
 a terminal item are applied after the window appears, which has two consequences:
 
 * the item gets its **own** Windows Terminal window rather than joining the shared
-  one, because minimizing a shared window would take every other tab with it
+  one, because minimising a shared window would take every other tab with it
 * the state is applied a moment after launch, so the window may flicker into view
   first
 
 **Hold the launch until it exits** also skips `wt.exe`, which exits the instant it
 hands the tab over. The shell is started directly so the wait tracks the shell
 itself; it can still open in Windows Terminal if that is your default terminal, and
-minimized or maximized is then not applied.
+minimised or maximised is then not applied.
 
 ---
 
@@ -749,7 +750,7 @@ constexpr PCWSTR kShellNames[] = {L"powershell", L"pwsh", L"cmd", L"gitbash", L"
 constexpr PCWSTR kShellLabels[] = {L"Windows PowerShell", L"PowerShell 7",
                                    L"Command Prompt", L"Git Bash", L"WSL"};
 constexpr PCWSTR kWindowStateNames[] = {L"normal", L"minimized", L"maximized", L"hidden"};
-constexpr PCWSTR kWindowStateLabels[] = {L"Normal", L"Minimized", L"Maximized",
+constexpr PCWSTR kWindowStateLabels[] = {L"Normal", L"Minimised", L"Maximised",
                                          L"Hidden"};
 
 static ShellKind ParseShellKind(PCWSTR value) {

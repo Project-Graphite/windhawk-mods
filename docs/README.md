@@ -27,4 +27,4 @@ Windhawk Mods is a collection of Windhawk mods for the Windows 11 taskbar and de
 - [Installation](installation.md): requirements, installing, updating and removing a mod.
 - [Development](development.md): repository layout, required metadata and the CI check.
 
-Each mod has its own documentation site: [StackSwitch](https://project-graphite.com/projects/stack-switch/docs), [TaskTune](https://project-graphite.com/projects/tasktune/docs) and [LayoutKeys](https://project-graphite.com/projects/layout-keys/docs).
+Each mod has its own documentation site: [StackSwitch](https://project-graphite.com/projects/stack-switch/docs), [TaskTune](https://project-graphite.com/projects/tasktune/docs) and [LayoutKeys](https://github.com/Project-Graphite/windhawk-mods/tree/main/mods/layout-keys/docs).

@@ -39,7 +39,7 @@ The item editor opens from **Create**, from the pencil next to an app, or from *
 | Organise | **Group** | The heading the item sits under. The arrow lists existing groups |
 | | **On by default** | The toggle's starting state, and what the `All` chip resets it to |
 | | **In profile ...** | One switch per profile |
-| Launch | **Window** | Normal, minimized, maximized or hidden. See [Window state](launching-and-closing.md#window-state) |
+| Launch | **Window** | Normal, minimised, maximised or hidden. See [Window state](launching-and-closing.md#window-state) |
 | | **Wait before starting** | A pause before this item, from 1 second to 1 minute |
 | | **Hold the launch until it exits** | The next item waits for this one to close |
 | | **Launch even when already running** | Otherwise a running item is skipped |
@@ -71,5 +71,5 @@ With **Icon** empty, an item uses its target's shell icon. **Icon** otherwise ac
 | Form | Example |
 | :--- | :--- |
 | A Segoe Fluent Icons code point, four hex digits | `E768` |
-| A single emoji | |
+| A single emoji | one emoji character |
 | A full path to an `.exe` or `.ico` file | |
