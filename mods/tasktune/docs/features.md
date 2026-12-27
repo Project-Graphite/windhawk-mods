@@ -10,23 +10,28 @@ TaskTune features are the parts of the player and the rules that govern them; ea
 | Active audio sessions | Apps with no media metadata: per-app volume and mute |
 | System audio output | The optional spectrum visualizer |
 
-With `MainSettings.PlayerSetting.autoSwitchSession` on, the player follows whichever media session is playing. Some media apps expose only part of the media-control API; `MainSettings.MediaButtonsSettings.hideUnsupportedButtons` decides whether unsupported buttons are hidden (`true`) or disabled (`false`, the default).
+Enable `MainSettings.PlayerSetting.autoSwitchSession` to follow the active media session. For unsupported controls, `MainSettings.MediaButtonsSettings.hideUnsupportedButtons` hides them when `true` and disables them when `false` (default).
 
 `BehaviorSettings.ignoredProcesses` excludes media from listed processes. See [Behavior settings](settings/behavior.md).
 
 ## Placement
 
-`MainSettings.PlayerSetting.position` selects one of 25 placements: three overlay positions on the taskbar edges, positions beside the Start, Search, Task View and Widgets buttons, and tray positions around the clock, the network/volume button, the language button, the tray icons, the hidden icons button and Show Desktop. The default is `tray_left`.
+Use `MainSettings.PlayerSetting.position` to choose one of 25 positions on the taskbar or in the system tray. The default is `tray_left`.
 
 `showOnAllMonitors` shows one player per taskbar and ignores `monitor`. Otherwise `monitor` selects one taskbar by number. Width, height and margin are set as two-value pairs. The full list of values is in [Main settings](settings/main.md).
 
 ## Album art
 
-The album art area shows the cover from the media session. When no cover is available, `AppearanceSettings.AlbumArtDisplaySettings.albumArtEmptyBehavior` shows the area, hides it, or shows it with a glyph from Segoe Fluent Icons or Segoe MDL2 Assets. A pause icon overlay can be drawn over the art while paused, and the media app's icon can be overlaid on a chosen corner. `albumArtQuality` trades memory for image quality.
+Use `AppearanceSettings.AlbumArtDisplaySettings.albumArtEmptyBehavior` to show, hide or replace missing artwork with a Segoe Fluent Icons or Segoe MDL2 Assets symbol.
+
+You can overlay a pause icon and place the media app icon in a corner. Higher `albumArtQuality` uses more memory.
 
 ## Text area
 
-The text area shows the track title and the artist. Either line can be hidden, the two can be swapped, and each has configurable placeholder text for a missing name and for the idle state. Title scrolling is on by default and artist scrolling is off. `scrollMode` is `bounce` (back and forth) or `loop` (continuous, with `loopGap` between repetitions). `BehaviorSettings.showFullTitleOnHover` shows the full title in a tooltip.
+Hide or swap the title and artist lines, or set placeholder text for missing details and idle playback. By default, only the title scrolls.
+
+- `scrollMode` switches between `bounce` (back and forth) and `loop` (continuous). `loopGap` sets the space between repeats.
+- `BehaviorSettings.showFullTitleOnHover` shows the full title in a tooltip.
 
 ## Media buttons
 
@@ -54,13 +59,20 @@ Bar count (1 to 20), gap, width and idle height are set as pairs. Sensitivity ra
 
 ## Mouse actions
 
-Click actions and mouse wheel actions are lists of rules in [Behavior settings](settings/behavior.md). A rule binds an object (player area or album art area) and an input (left, right or middle click, or the mouse wheel) to an action such as play/pause, next track, switch session, open the context menu, open the player menu, change app volume or mute the app.
+In [Behavior settings](settings/behavior.md), assign actions to left, right or middle clicks and the mouse wheel. Set separate actions for the player and album art, such as changing tracks, opening menus or adjusting app volume.
 
-By default a left click on the player opens the player menu, a right click opens the context menu, the wheel over the player switches tracks, and the wheel over the album art switches sessions. `disableAlbumArtClick` passes album art clicks to the whole player.
+Default controls
+
+- Left-click the player to open the player menu. Right-click for the context menu.
+- Scroll over the player to change tracks or over album art to switch sessions.
+
+Enable `disableAlbumArtClick` to use the player's click actions on album art.
 
 ## Player menu
 
-The player menu is a compact mini-player flyout with a list of other media sessions (hidden by `hideMediaSessionsList`). It opens at a fixed position on the screen (`placementMode` `screen`, the default) or near the player (`near`). It can show an app volume slider (`AudioAppSettings.showVolumeInMenu`) and use the player's background (`miniPlayerMatchPlayerBackground`). See [Player menu settings](settings/player-menu.md).
+The player menu opens at a fixed position by default (`placementMode` set to `screen`). Choose `near` to open it beside the player.
+
+In [Player menu settings](settings/player-menu.md), you can hide other sessions (`hideMediaSessionsList`) or match the player's background (`miniPlayerMatchPlayerBackground`). Use `AudioAppSettings.showVolumeInMenu` to show the app volume slider.
 
 ## Context menu
 
@@ -70,7 +82,11 @@ The context menu items and their order come from `ContextMenuSettings.contextMen
 
 ## Audio-only apps
 
-When no media session exists, TaskTune can show the app that is producing sound (`AudioAppSettings.enableAudioApps`, default on). With `audioAppsRequireSound` on, silent apps with open audio streams are excluded. The app icon is used as the album art, the second line uses `audioAppSubtitle` (supports `%app%` and `%volume%`), and `audioAppIgnore` lists processes that are never shown. Mouse wheel volume changes use `volumeStep` percent per notch.
+When no media session is available, TaskTune can show the app playing audio (`AudioAppSettings.enableAudioApps`, on by default).
+
+- `audioAppsRequireSound` excludes silent streams. `audioAppIgnore` excludes listed processes.
+- The app icon replaces album art. `audioAppSubtitle` supports `%app%` and `%volume%` on the second line.
+- `volumeStep` sets the percentage change per scroll notch.
 
 ## Hiding
 

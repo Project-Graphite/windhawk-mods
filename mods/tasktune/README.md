@@ -2,12 +2,10 @@
 
 ![TaskTune: media controls in the taskbar with the player menu open](../../.images/tasktune.svg)
 
-What's playing, and the buttons for it, right in the Windows 11 taskbar. I made it to sit beside
-[StackSwitch](../stack-switch/README.md), and stopped using it when I found a widget by someone else that I liked
-better. It's still here, with all its settings, in case it suits you better than it suited me.
+Track info, playback controls, per-app volume and an optional audio visualizer right in the Windows 11 taskbar.
 
-It works with any player that tells Windows what it's playing. For one that doesn't, it can still show the app and its
-volume.
+Works with any media player that reports playback info to Windows, and also detects audio-only apps for per-app volume
+and mute controls.
 
 ## Features
 
@@ -49,7 +47,7 @@ The overview and usage guide appear on Windhawk's **Details** tab. The complete 
 - **Animation:** smooth movement, visibility, album-art and text transitions.
 - **Context Menu:** items, order, icons, and repeat/shuffle behavior.
 
-When nothing is playing, **Open media app** runs **App opened from the context menu**, which defaults to `spotify:`.
+When nothing is playing, **Open media app** launches **Default media app**, which defaults to `spotify:`.
 Replace it with another URI, executable, full path, or `shell:AppsFolder` ID, or clear it to do nothing.
 
 Because the mod runs inside `explorer.exe`, test changes through Windhawk and keep another way to restart Explorer available while developing.

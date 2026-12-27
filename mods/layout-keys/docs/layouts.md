@@ -7,7 +7,7 @@ A layout is one entry under **Layouts** on the mod's Windhawk **Settings** tab. 
 | Setting | Key | Choices | Used when empty |
 | :--- | :--- | :--- | :--- |
 | **Name** | `name` | Any text, shown in the mod's log | `Layout 1`, `Layout 2`, … |
-| **Shortcut keys** | `modifiers` | Ctrl + Alt + Shift, Ctrl + Alt, Ctrl + Shift, Alt + Shift, Win + Alt, Win + Ctrl, Win + Shift, Win + Ctrl + Alt, Win + Ctrl + Shift, Win + Alt + Shift, Ctrl, Alt, or none | Ctrl + Alt + Shift |
+| **Modifier keys** | `modifiers` | Ctrl + Alt + Shift, Ctrl + Alt, Ctrl + Shift, Alt + Shift, Win + Alt, Win + Ctrl, Win + Shift, Win + Ctrl + Alt, Win + Ctrl + Shift, Win + Alt + Shift, Ctrl, Alt, or none | Ctrl + Alt + Shift |
 | **Shortcut key** | `key` | 0-9, A-Z, F1-F24, number pad 0-9, the arrows, Home, End, Page Up, Page Down, Insert, Delete, or no shortcut | No shortcut |
 | **Screen** | `screen` | See [Screens](#screens) | The screen under the mouse |
 | **Arrangement** | `arrangement` | See [Arrangements](#arrangements) | Automatic |
@@ -55,7 +55,7 @@ Slots are numbered in reading order: top to bottom, then left to right.
 When the shortcut is pressed:
 
 1. Each app under **Apps in this layout** takes its slot, if its window is found.
-2. An app whose window is not found, and whose **Open it when it isn't running** switch is on, is opened, and its slot is held for it.
+2. If a window is missing and **Open app if needed** is on, LayoutKeys starts the app and reserves its slot.
 3. The remaining slots take the most recently used windows on the layout's screen that are not minimized, most recent first.
 4. Slots left empty are dropped, and the arrangement is drawn for the slots that remain. In a layout with a large window, the first remaining slot is the large one.
 5. With **Minimize them**, every other window on the screen is minimized.

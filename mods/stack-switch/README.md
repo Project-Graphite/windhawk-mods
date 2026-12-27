@@ -19,7 +19,7 @@ ticked, so the things you only need sometimes stay off until you want them.
 - Seven taskbar placements, a global hotkey and an optional tray icon
 - Dark and light panel themes that follow the Windows app theme
 
-The button uses a layered child window of the taskbar rather than XAML injection, avoiding fragile Windows symbol resolution. The complete settings reference is embedded in the source and appears on Windhawk's **Details** tab after installation.
+The taskbar button uses a layered child window. After installation, open Windhawk's **Details** tab for the full settings reference.
 
 ## Install
 

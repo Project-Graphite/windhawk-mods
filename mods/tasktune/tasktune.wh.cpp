@@ -42,7 +42,7 @@ TaskTune puts media information and controls directly in the Windows 11 taskbar.
 
 After installing the mod, open **Settings** and choose the player position. The default layout shows album art, title, artist, and Previous/Play/Next controls in the system tray area.
 
-Right-click the player and choose **Open media app** to switch to the app that is playing, or to open it if it has no window. When nothing is playing, it starts Spotify instead. Change **App opened from the context menu** to start another app, or clear it to do nothing.
+Right-click the player and choose **Open media app** to switch to the app that is playing, or to open it if it has no window. When nothing is playing, it starts Spotify instead. Change **Default media app** to start another app, or clear it to do nothing.
 
 Some media applications expose only part of the Windows media-control API. TaskTune disables or hides unsupported actions according to the **Hide unsupported buttons** setting.
 
@@ -105,7 +105,7 @@ TaskTune runs inside `explorer.exe`. If an experimental layout or another taskba
       $name: Mirror layout
       $description: Reverses the album art, text, and buttons.
     - fullHeightHitArea: true
-      $name: Full-height invisible hit area
+      $name: Full-height click and hover area
       $description: Extends clicks and hover to the full taskbar height.
     $name: Media Player
 
@@ -134,14 +134,14 @@ TaskTune runs inside `explorer.exe`. If an experimental layout or another taskba
     - textSpacing: -1
       $name: Spacing between title and artist
     - enableTitleScrolling: true
-      $name: Enable track title scrolling
+      $name: Scroll long track titles
       $description: Scrolls titles that exceed the text area.
     - enableArtistScrolling: false
-      $name: Enable artist name scrolling
+      $name: Scroll long artist names
       $description: Scrolls artist names that exceed the text area.
     - scrollSpeed: 1
       $name: Scroll speed (1-10)
-      $description: 1 is slowest; 10 is fastest.
+      $description: 1 is slowest and 10 is fastest.
     - scrollPauseDuration: 1000
       $name: Pause duration at edges (ms)
       $description: Delay before scrolling reverses.
@@ -173,7 +173,7 @@ TaskTune runs inside `explorer.exe`. If an experimental layout or another taskba
     - showMediaButtons: true
       $name: Show media buttons
     - mediaButtons: [prev, play, next]
-      $name: Media buttons order
+      $name: Media button order
       $description: Sets visible controls and order. Duplicates are ignored.
       $options:
       - none: Nothing
@@ -203,7 +203,7 @@ TaskTune runs inside `explorer.exe`. If an experimental layout or another taskba
       $description: Shows spectrum bars from system audio output.
     - vizPosition: "right"
       $name: Position
-      $description: Selects the visualizer side.
+      $description: Choose which side shows the visualizer.
       $options:
       - "left": Left
       - "right": Right
@@ -238,7 +238,7 @@ TaskTune runs inside `explorer.exe`. If an experimental layout or another taskba
       $description: "Two values: bar width and idle height. Width 0 hides bars."
     - vizPadding: "0 0"
       $name: Padding (left right)
-      $description: "Two values: left and right pixels."
+      $description: "Left and right padding in pixels."
     - vizSensitivity: 150
       $name: Sensitivity (0-300)
     $name: Visualizer
@@ -284,7 +284,7 @@ TaskTune runs inside `explorer.exe`. If an experimental layout or another taskba
       - "white": "Light taskbar style"
       - "off":   "Disable hover effect"
     - enableMediaButtonsHoverEffect: "auto"
-      $name: Media buttons hover effect
+      $name: Media button hover effect
       $options:
       - "auto":  "Auto (theme changes automatically)"
       - "black": "Dark taskbar style"
@@ -311,10 +311,10 @@ TaskTune runs inside `explorer.exe`. If an experimental layout or another taskba
       $name: Media buttons corner radius
       $description: Use one value for all corners or four values for each corner.
     - buttonColor: "0 0 0$255 255 255"
-      $name: Media buttons icons color (RGB)
+      $name: Media button icon color (RGB)
       $description: "Use -1 -1 -1 for the Windows accent color, -2 -2 -2 for album art, or light$dark for themes."
     - buttonColorOpacity: 100
-      $name: Media buttons icons opacity (0-100)
+      $name: Media button icon opacity (0-100)
     $name: Media Buttons Style
 
   - TitleTextStyleSettings:
@@ -431,7 +431,7 @@ TaskTune runs inside `explorer.exe`. If an experimental layout or another taskba
 
   - AlbumArtDisplaySettings:
     - albumArtEmptyBehavior: "show"
-      $name: Album art behavior when no cover available
+      $name: When album art is missing
       $options:
       - "show":          "Show area"
       - "hide":          "Hide area"
@@ -458,7 +458,7 @@ TaskTune runs inside `explorer.exe`. If an experimental layout or another taskba
       - "medium": "Medium (default)"
       - "high":   "High (best quality)"
     - showPauseOverlay: true
-      $name: Show pause icon overlay on album art when paused
+      $name: Show pause icon on album art when paused
     - pauseOverlayIconSize: 16
       $name: Pause icon size
     - pauseOverlayOpacity: 60
@@ -528,7 +528,7 @@ TaskTune runs inside `explorer.exe`. If an experimental layout or another taskba
       - right: Right
     
     - horizontalDistanceFromScreenEdge: 0
-      $name: Distance from the right/left side of the screen
+      $name: Distance from left or right edge
     
     - miniPlayerVerticalPlacement: bottom
       $name: Vertical placement on the screen
@@ -538,7 +538,7 @@ TaskTune runs inside `explorer.exe`. If an experimental layout or another taskba
       - bottom: Bottom
     
     - verticalDistanceFromScreenEdge: 0
-      $name: Distance from the bottom/top side of the screen
+      $name: Distance from top or bottom edge
     
     - miniPlayerAnimation: auto
       $name: Appearance animation
@@ -551,10 +551,10 @@ TaskTune runs inside `explorer.exe`. If an experimental layout or another taskba
     $name: Placement on the screen
 
   - keepMiniPlayerOpen: false
-    $name: Keep mini player menu open
+    $name: Keep player menu open
   - hideMediaSessionsList: false
     $name: Hide media sessions list
-    $description: Hide the list of other media sessions/apps in the player menu
+    $description: Hides the list of other media apps in the player menu.
   - miniPlayerMatchPlayerBackground: true
     $name: Use the player's background in the menu
     $description: Uses the player's background instead of plain Acrylic.
@@ -562,8 +562,8 @@ TaskTune runs inside `explorer.exe`. If an experimental layout or another taskba
 
 - BehaviorSettings:
   - disableAlbumArtClick: false
-    $name: Disable album art click (click through to player)
-    $description: Passes album-art clicks to the whole player.
+    $name: Use player actions for album art clicks
+    $description: Clicking the album art triggers the player action.
   - emptyStateHideButtons: true
     $name: Hide the media buttons when nothing is playing
     $description: Hides playback controls while idle.
@@ -575,7 +575,7 @@ TaskTune runs inside `explorer.exe`. If an experimental layout or another taskba
     $description: Removes the cover area while idle.
   - launchAppCommand: "spotify:"
     $name: App opened from the context menu
-    $description: "Open media app starts this when nothing is playing. Use a URI, executable, full path, or shell:AppsFolder ID. The default opens Spotify."
+    $description: "When idle, Open media app launches Spotify by default. Enter a URI, executable, full path, or shell:AppsFolder ID."
   - ClickActionSettings:
       - - object: player
           $name: Where
@@ -645,7 +645,7 @@ TaskTune runs inside `explorer.exe`. If an experimental layout or another taskba
   - idleHideSeconds: 0
     $name: Idle auto-hide timeout (seconds, 0 = disabled)
   - showFullTitleOnHover: true
-    $name: Show full track title on hover (tooltip)
+    $name: Show full track title on hover
   - ignoredProcesses: ""
     $name: Ignore media from processes (separate with ; )
   $name: Behavior Settings
@@ -655,7 +655,7 @@ TaskTune runs inside `explorer.exe`. If an experimental layout or another taskba
     $name: Show apps that play sound without media info
     $description: Shows the active audio app when no media session exists.
   - audioAppsRequireSound: true
-    $name: Only while the app is actually making sound
+    $name: Only show apps playing sound
     $description: Excludes silent apps with open audio streams.
   - audioAppSubtitle: "Playing audio"
     $name: Second line for these apps
@@ -712,10 +712,10 @@ TaskTune runs inside `explorer.exe`. If an experimental layout or another taskba
     - "mdl2_outline":     "Segoe MDL2 Assets (Outline)"
     - "mdl2_filled":      "Segoe MDL2 Assets (Filled)"
   - contextMenuIconColor: "0 0 0$255 255 255"
-    $name: Context menu icons color (RGB)
+    $name: Context menu icon color (RGB)
     $description: "Use -1 -1 -1 for the Windows accent color, -2 -2 -2 for album art, light$dark for themes, or blank to inherit."
   - contextMenuIconOpacity: 100
-    $name: Context menu icons opacity (0-100)
+    $name: Context menu icon opacity (0-100)
   $name: Context Menu Settings
 
 */
@@ -5747,7 +5747,7 @@ static bool IsPointerInside(PointerRoutedEventArgs const& e, UIElement const& el
 static std::wstring MediaCommandLabel(int cmd) {
     switch (cmd) {
         case kCmdPrevious: return L"Previous track";
-        case kCmdPlayPause: return L"Play or pause";
+        case kCmdPlayPause: return L"Play/Pause";
         case kCmdNext: return L"Next track";
         case kCmdRewind: return L"Rewind " + std::to_wstring(g_settings.seekStepSeconds) + L" seconds";
         case kCmdForward: return L"Forward " + std::to_wstring(g_settings.seekStepSeconds) + L" seconds";

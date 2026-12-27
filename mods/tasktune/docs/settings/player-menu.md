@@ -5,8 +5,8 @@ The player menu settings control where the player menu (mini player) opens, how 
 | Key | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `PlayerMenuSettings.placementMode` | enum | `screen` | Placement mode. Opens near the player or at a fixed screen position. Values: `near` (Near the media player); `screen` (Placement on the screen). |
-| `PlayerMenuSettings.keepMiniPlayerOpen` | boolean | `false` | Keep mini player menu open. |
-| `PlayerMenuSettings.hideMediaSessionsList` | boolean | `false` | Hide media sessions list. Hide the list of other media sessions/apps in the player menu. |
+| `PlayerMenuSettings.keepMiniPlayerOpen` | boolean | `false` | Keep player menu open. |
+| `PlayerMenuSettings.hideMediaSessionsList` | boolean | `false` | Hide media sessions list. Hides the list of other media apps in the player menu. |
 | `PlayerMenuSettings.miniPlayerMatchPlayerBackground` | boolean | `true` | Use the player's background in the menu. Uses the player's background instead of plain Acrylic. |
 
 ## Near the media player
@@ -25,7 +25,7 @@ Key prefix: `PlayerMenuSettings.PlayerMenuSettingsScreen`. Applies when `placeme
 | Key | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `PlayerMenuSettings.PlayerMenuSettingsScreen.miniPlayerHorizontalPlacement` | enum | `right` | Horizontal placement on the screen. Values: `left` (Left); `center` (Center); `right` (Right). |
-| `PlayerMenuSettings.PlayerMenuSettingsScreen.horizontalDistanceFromScreenEdge` | integer | `0` | Distance from the right/left side of the screen. |
+| `PlayerMenuSettings.PlayerMenuSettingsScreen.horizontalDistanceFromScreenEdge` | integer | `0` | Distance from left or right edge. |
 | `PlayerMenuSettings.PlayerMenuSettingsScreen.miniPlayerVerticalPlacement` | enum | `bottom` | Vertical placement on the screen. Values: `top` (Top); `center` (Center); `bottom` (Bottom). |
-| `PlayerMenuSettings.PlayerMenuSettingsScreen.verticalDistanceFromScreenEdge` | integer | `0` | Distance from the bottom/top side of the screen. |
+| `PlayerMenuSettings.PlayerMenuSettingsScreen.verticalDistanceFromScreenEdge` | integer | `0` | Distance from top or bottom edge. |
 | `PlayerMenuSettings.PlayerMenuSettingsScreen.miniPlayerAnimation` | enum | `auto` | Appearance animation. Values: `auto` (Automatic); `top` (From top); `bottom` (From bottom); `left` (From left); `right` (From right). |

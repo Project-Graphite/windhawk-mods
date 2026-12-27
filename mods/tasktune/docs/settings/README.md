@@ -43,4 +43,12 @@ Opacity settings are separate integer settings from 0 to 100.
 
 ## Legacy values
 
-On load, TaskTune maps these retired `position` values to current ones: `taskbar_left` to `taskbar_left_start`, `taskbar_right` to `taskbar_right_start`, `taskbar_after_start` and `taskbar_after_search` to `taskbar_after_search_right`, `tray_before_omni` to `tray_before_omni_right` and `tray_after_showdesktop` to `tray_after_showdesktop_right`. The retired background types `mica` and `mica_alt` are treated as `solid`.
+TaskTune converts older `position` values when it loads.
+
+- `taskbar_left` becomes `taskbar_left_start`.
+- `taskbar_right` becomes `taskbar_right_start`.
+- `taskbar_after_start` and `taskbar_after_search` become `taskbar_after_search_right`.
+- `tray_before_omni` becomes `tray_before_omni_right`.
+- `tray_after_showdesktop` becomes `tray_after_showdesktop_right`.
+
+TaskTune treats `mica` and `mica_alt` backgrounds as `solid`.

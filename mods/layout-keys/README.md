@@ -39,8 +39,8 @@ where. Everything is picked from dropdowns on Windhawk's **Settings** tab; the o
 
 | Shortcut | What it does |
 | --- | --- |
-| `Ctrl+Alt+Shift+2` | The two windows you used last on the screen under the mouse, in halves |
-| `Ctrl+Alt+Shift+3` | The three windows you used last on that screen, in thirds |
+| `Ctrl+Alt+Shift+2` | Arranges the two most recent windows on the screen under the mouse into halves |
+| `Ctrl+Alt+Shift+3` | Arranges the three most recent windows on that screen into thirds |
 
 On a wide screen they sit side by side; on a tall screen they are stacked.
 
@@ -51,7 +51,7 @@ Each layout:
 | Setting | Choices |
 | --- | --- |
 | **Name** | Optional, to tell layouts apart |
-| **Shortcut keys** | The keys held down: Ctrl + Alt + Shift, Win + Alt and others, or none |
+| **Modifier keys** | The keys held down: Ctrl + Alt + Shift, Win + Alt and others, or none |
 | **Shortcut key** | A letter, digit, F1-F24, number pad key, arrow or editing key, or no shortcut |
 | **Screen** | Under the mouse, the active window's, main, first tall, first wide, or screen 1-6 from the left |
 | **Arrangement** | Automatic, stacked, side by side, grid, or one large window left, right or on top |
@@ -66,9 +66,9 @@ Each app in **Apps in this layout**:
 | Setting | Choices |
 | --- | --- |
 | **Slot** | 1 to 9, numbered top to bottom and left to right; slot 1 is the large window |
-| **Put here** | The app named below, or the window you are using right now |
+| **Window** | The app named below, or the window you are using right now |
 | **App name** | The name the Start menu shows, such as `Notepad`. Empty skips the item |
-| **Open it when it isn't running** | Starts the app from the Start menu and places its window |
+| **Open app if needed** | Starts the app from the Start menu and places its window |
 
 A slot with nothing to fill it is left out, and the other windows share its space.
 

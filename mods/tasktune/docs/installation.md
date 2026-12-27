@@ -22,7 +22,7 @@ TaskTune is installed by compiling its single source file inside Windhawk.
 
 ## Verify
 
-After the mod is enabled, the player appears in the system tray area (default position `tray_left`) showing album art, title, artist and the Previous, Play and Next buttons. The overview shown on Windhawk's **Details** tab is the readme embedded in the source file.
+Start playback after enabling TaskTune. By default, the player appears in the system tray (`tray_left`) with album art, title, artist and Previous, Play and Next buttons. See Windhawk's **Details** tab for an overview.
 
 Start playback in a media app to see the track details. When nothing is playing, the player is hidden because `BehaviorSettings.hideWhenNoMedia` defaults to `true`.
 

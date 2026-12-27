@@ -16,7 +16,7 @@ Key prefix: `MainSettings.PlayerSetting`.
 | `MainSettings.PlayerSetting.playerMargin` | string (two integers) | `4 4` | Media player margin (left right). Two values: left and right. |
 | `MainSettings.PlayerSetting.autoSwitchSession` | boolean | `true` | Auto-switch to active media session. Follows whichever media session is playing. |
 | `MainSettings.PlayerSetting.mirrorLayout` | boolean | `false` | Mirror layout. Reverses the album art, text, and buttons. |
-| `MainSettings.PlayerSetting.fullHeightHitArea` | boolean | `true` | Full-height invisible hit area. Extends clicks and hover to the full taskbar height. |
+| `MainSettings.PlayerSetting.fullHeightHitArea` | boolean | `true` | Full-height click and hover area. Extends clicks and hover to the full taskbar height. |
 
 ## Album Art
 
@@ -41,9 +41,9 @@ Key prefix: `MainSettings.TextAreaSetting`.
 | `MainSettings.TextAreaSetting.textAreaHeight` | string (two integers) | `0 0` | Text area height (min max). |
 | `MainSettings.TextAreaSetting.textAreaMargin` | string (two integers) | `5 5` | Text area margin (left right). |
 | `MainSettings.TextAreaSetting.textSpacing` | integer | `-1` | Spacing between title and artist. |
-| `MainSettings.TextAreaSetting.enableTitleScrolling` | boolean | `true` | Enable track title scrolling. Scrolls titles that exceed the text area. |
-| `MainSettings.TextAreaSetting.enableArtistScrolling` | boolean | `false` | Enable artist name scrolling. Scrolls artist names that exceed the text area. |
-| `MainSettings.TextAreaSetting.scrollSpeed` | integer | `1` | Scroll speed (1-10). 1 is slowest; 10 is fastest. |
+| `MainSettings.TextAreaSetting.enableTitleScrolling` | boolean | `true` | Scroll long track titles. |
+| `MainSettings.TextAreaSetting.enableArtistScrolling` | boolean | `false` | Scroll long artist names. |
+| `MainSettings.TextAreaSetting.scrollSpeed` | integer | `1` | Scroll speed (1-10). 1 is slowest and 10 is fastest. |
 | `MainSettings.TextAreaSetting.scrollPauseDuration` | integer | `1000` | Pause duration at edges (ms). Delay before scrolling reverses. Clamped to 0 to 10000. |
 | `MainSettings.TextAreaSetting.scrollMode` | enum | `bounce` | Scroll mode. Values: `bounce` (Bounce (back and forth)); `loop` (Loop (continuous)). |
 | `MainSettings.TextAreaSetting.loopGap` | integer | `40` | Loop gap (px). Space between repeated text in Loop mode. Clamped to 0 to 500. |
@@ -60,7 +60,7 @@ Key prefix: `MainSettings.MediaButtonsSettings`. `mediaButtons` reads at most 10
 | Key | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `MainSettings.MediaButtonsSettings.showMediaButtons` | boolean | `true` | Show media buttons. |
-| `MainSettings.MediaButtonsSettings.mediaButtons` | list of enum | `prev, play, next` | Media buttons order. Sets visible controls and order. Duplicates are ignored. See [Values of `mediaButtons`](#values-of-mediabuttons). |
+| `MainSettings.MediaButtonsSettings.mediaButtons` | list of enum | `prev, play, next` | Media button order. Sets visible controls and order. Duplicates are ignored. See [Values of `mediaButtons`](#values-of-mediabuttons). |
 | `MainSettings.MediaButtonsSettings.mediaButtonsMargin` | string (two integers) | `2 2` | Media buttons margin (left right). |
 | `MainSettings.MediaButtonsSettings.buttonSize` | integer | `28` | Button size. Clamped to 16 to 48. |
 | `MainSettings.MediaButtonsSettings.seekStepSeconds` | integer | `5` | Rewind and forward interval (seconds). Applies to buttons, clicks, and menu commands. Clamped to 1 to 60. |
@@ -73,13 +73,13 @@ Key prefix: `MainSettings.VisualizerFunctionsSettings`.
 | Key | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `MainSettings.VisualizerFunctionsSettings.vizEnabled` | boolean | `false` | Enable audio visualizer. Shows spectrum bars from system audio output. |
-| `MainSettings.VisualizerFunctionsSettings.vizPosition` | enum | `right` | Position. Selects the visualizer side. Values: `left` (Left); `right` (Right). |
+| `MainSettings.VisualizerFunctionsSettings.vizPosition` | enum | `right` | Position. Choose which side shows the visualizer. Values: `left` (Left); `right` (Right). |
 | `MainSettings.VisualizerFunctionsSettings.vizShape` | enum | `stereo` | Bar shape. Values: `stereo` (Stereo); `mountain` (Mountain); `mirror` (Mirror); `wave` (Wave); `breathe` (Breathe). |
 | `MainSettings.VisualizerFunctionsSettings.vizEQ` | enum | `default` | EQ preset. Values: `default` (Balanced); `bass` (Bass); `rock` (Rock); `pop` (Pop); `jazz` (Jazz); `electronic` (Electronic). |
 | `MainSettings.VisualizerFunctionsSettings.vizAnchor` | enum | `middle` | Vertical anchor. Values: `top` (Top); `middle` (Middle); `bottom` (Bottom). |
 | `MainSettings.VisualizerFunctionsSettings.vizBarCountGap` | string (two integers) | `7 5` | Bars (count gap). Two values: bar count and gap in pixels. Bar count is clamped to 1 to 20 and gap to 0 to 40. |
 | `MainSettings.VisualizerFunctionsSettings.vizBarSize` | string (two integers) | `5 3` | Bar size (width height). Two values: bar width and idle height. Width 0 hides bars. Width is clamped to 0 to 40 and idle height to 0 to 15. |
-| `MainSettings.VisualizerFunctionsSettings.vizPadding` | string (two integers) | `0 0` | Padding (left right). Two values: left and right pixels. Each value is clamped to 0 to 200. |
+| `MainSettings.VisualizerFunctionsSettings.vizPadding` | string (two integers) | `0 0` | Padding (left right). Left and right padding in pixels. Each value is clamped to 0 to 200. |
 | `MainSettings.VisualizerFunctionsSettings.vizSensitivity` | integer | `150` | Sensitivity (0-300). |
 
 ## Value tables
