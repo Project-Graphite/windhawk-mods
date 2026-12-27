@@ -22,15 +22,15 @@ Use `MainSettings.PlayerSetting.position` to choose one of 25 positions on the t
 
 ## Album art
 
-Use `AppearanceSettings.AlbumArtDisplaySettings.albumArtEmptyBehavior` to show, hide or replace missing artwork with a Segoe Fluent Icons or Segoe MDL2 Assets symbol.
-
+Use `AppearanceSettings.AlbumArtDisplaySettings.albumArtEmptyBehavior` to show, hide or replace missing artwork with a Segoe Fluent Icons or Segoe MDL2 Assets symbol.
+
 You can overlay a pause icon and place the media app icon in a corner. Higher `albumArtQuality` uses more memory.
 
 ## Text area
 
-Hide or swap the title and artist lines, or set placeholder text for missing details and idle playback. By default, only the title scrolls.
-
-- `scrollMode` switches between `bounce` (back and forth) and `loop` (continuous). `loopGap` sets the space between repeats.
+Hide or swap the title and artist lines, or set placeholder text for missing details and idle playback. By default, only the title scrolls.
+
+- `scrollMode` switches between `bounce` (back and forth) and `loop` (continuous). `loopGap` sets the space between repeats.
 - `BehaviorSettings.showFullTitleOnHover` shows the full title in a tooltip.
 
 ## Media buttons
@@ -61,17 +61,17 @@ Bar count (1 to 20), gap, width and idle height are set as pairs. Sensitivity ra
 
 In [Behavior settings](settings/behavior.md), assign actions to left, right or middle clicks and the mouse wheel. Set separate actions for the player and album art, such as changing tracks, opening menus or adjusting app volume.
 
-Default controls
-
-- Left-click the player to open the player menu. Right-click for the context menu.
-- Scroll over the player to change tracks or over album art to switch sessions.
-
+Default controls
+
+- Left-click the player to open the player menu. Right-click for the context menu.
+- Scroll over the player to change tracks or over album art to switch sessions.
+
 Enable `disableAlbumArtClick` to use the player's click actions on album art.
 
 ## Player menu
 
-The player menu opens at a fixed position by default (`placementMode` set to `screen`). Choose `near` to open it beside the player.
-
+The player menu opens at a fixed position by default (`placementMode` set to `screen`). Choose `near` to open it beside the player.
+
 In [Player menu settings](settings/player-menu.md), you can hide other sessions (`hideMediaSessionsList`) or match the player's background (`miniPlayerMatchPlayerBackground`). Use `AudioAppSettings.showVolumeInMenu` to show the app volume slider.
 
 ## Context menu
@@ -82,10 +82,10 @@ The context menu items and their order come from `ContextMenuSettings.contextMen
 
 ## Audio-only apps
 
-When no media session is available, TaskTune can show the app playing audio (`AudioAppSettings.enableAudioApps`, on by default).
-
-- `audioAppsRequireSound` excludes silent streams. `audioAppIgnore` excludes listed processes.
-- The app icon replaces album art. `audioAppSubtitle` supports `%app%` and `%volume%` on the second line.
+When no media session is available, TaskTune can show the app playing audio (`AudioAppSettings.enableAudioApps`, on by default).
+
+- `audioAppsRequireSound` excludes silent streams. `audioAppIgnore` excludes listed processes.
+- The app icon replaces album art. `audioAppSubtitle` supports `%app%` and `%volume%` on the second line.
 - `volumeStep` sets the percentage change per scroll notch.
 
 ## Hiding

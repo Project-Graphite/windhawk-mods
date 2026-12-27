@@ -19,8 +19,8 @@ Example: place Docker Desktop first and give the `docker compose up` item below 
 
 ## Closing
 
-Close uses the Launch selection in reverse order. When StackSwitch sends a close request, it waits up to 15 seconds.
-
+Close uses the Launch selection in reverse order. When StackSwitch sends a close request, it waits up to 15 seconds.
+
 **Force close items still running** (`forceCloseAfterGrace`) terminates remaining processes. It is off by default because unsaved work can be lost.
 
 When `confirmBeforeClose` is on (default), the panel asks "Close N running items?" before closing.
