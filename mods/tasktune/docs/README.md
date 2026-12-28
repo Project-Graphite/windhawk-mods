@@ -24,7 +24,7 @@ It reads Windows media sessions for track details and playback commands, and fal
 | Runtime | Windhawk |
 | Language | C++ (single `.wh.cpp` source file) |
 | Mod ID | `tasktune` |
-| Version | 2.4.0 |
+| Version | 2.5.0 |
 | Licence | MIT |
 | Source | [`mods/tasktune/tasktune.wh.cpp`](https://github.com/Project-Graphite/windhawk-mods/blob/main/mods/tasktune/tasktune.wh.cpp) |
 

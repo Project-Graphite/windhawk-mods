@@ -2,7 +2,7 @@
 // @id              tasktune
 // @name            TaskTune
 // @description     Customizable media controls, per-app volume, audio-only app support, and a spectrum visualizer for the Windows 11 taskbar.
-// @version         2.4.0
+// @version         2.5.0
 // @author          AmrMsCLL
 // @github          https://github.com/AmrMsCLL
 // @license         MIT
@@ -42,7 +42,7 @@ TaskTune puts media information and controls directly in the Windows 11 taskbar.
 
 After installing the mod, open **Settings** and choose the player position. The default layout shows album art, title, artist, and Previous/Play/Next controls in the system tray area.
 
-Right-click the player and choose **Open media app** to switch to the app that is playing, or to open it if it has no window. When nothing is playing, it starts Spotify instead. Change **Default media app** to start another app, or clear it to do nothing.
+Right-click the player and choose **Open media app** to switch to the app that is playing, or to open it if it has no window. When nothing is playing, it starts Spotify instead. Change **App opened from the context menu** to start another app, or clear it to do nothing.
 
 Some media applications expose only part of the Windows media-control API. TaskTune disables or hides unsupported actions according to the **Hide unsupported buttons** setting.
 

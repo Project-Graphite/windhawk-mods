@@ -2,7 +2,7 @@
 // @id              layout-keys
 // @name            LayoutKeys
 // @description     Press a shortcut to arrange your windows side by side, stacked, in a grid or around one large window, on any screen
-// @version         1.0.0
+// @version         1.1.0
 // @author          AmrMsCLL
 // @license         MIT
 // @github          https://github.com/AmrMsCLL
@@ -64,10 +64,10 @@ that screen. To put a particular app in a slot, add it under **Apps in this
 layout**:
 
 * **Slot** - where it goes.
-* **Window to place** - a specific app, or the active window from any screen.
+* **Window** - a specific app, or the active window from any screen.
 * **App name** - the name the Start menu shows for it, such as `Notepad`,
   `File Explorer` or `Calculator`.
-* **Launch if not running** - starts the app from the Start menu and places it
+* **Open app if needed** - starts the app from the Start menu and places it
   as soon as its window appears. This also restores apps hidden in the system
   tray.
 

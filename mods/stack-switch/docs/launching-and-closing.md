@@ -9,11 +9,11 @@ Launch starts the selected items top to bottom; Close shuts down the same select
 | Order | Items start in the order the panel lists them |
 | Pause between items | 400 ms between every pair |
 | **Wait before starting** | A per-item pause before that item. Choices: none, 1, 2, 3, 5, 10, 20, 30 seconds, or 1 minute |
-| **Wait for this item to close** | The remaining items wait until this item's process closes |
+| **Wait for item to close** | The remaining items wait until this item's process closes |
 | **Launch even when already running** | Off by default: a running item is skipped |
 | **Cancel** | Stops after the current item |
 
-With **Wait for this item to close**, the terminal window closes when the command finishes. Other terminal windows stay open. Use this option only for steps that finish, such as a migration. A long-running app blocks the next item.
+With **Wait for item to close**, the terminal window closes when the command finishes. Other terminal windows stay open. Use this option only for steps that finish, such as a migration. A long-running app blocks the next item.
 
 Example: place Docker Desktop first and give the `docker compose up` item below it a 20 second wait, so the daemon is ready before compose runs.
 
@@ -44,7 +44,7 @@ For terminal items, Windows hands every new console to the default terminal (Win
 - The item gets its own Windows Terminal window instead of joining the shared one, because minimising a shared window would minimise every tab.
 - The state is applied a moment after launch, so the window may flicker into view first.
 
-**Wait for this item to close** starts the shell directly because `wt.exe` exits after opening a tab. If Windows Terminal is the default, it may still open the shell and ignore the minimised or maximised state.
+**Wait for item to close** starts the shell directly because `wt.exe` exits after opening a tab. If Windows Terminal is the default, it may still open the shell and ignore the minimised or maximised state.
 
 ## Sign-in launch
 

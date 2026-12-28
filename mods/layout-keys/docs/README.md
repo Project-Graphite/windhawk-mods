@@ -24,7 +24,7 @@ Its configuration lives on the mod's Windhawk **Settings** tab. Every option is 
 | Runtime | Windhawk 1.7 or later |
 | Language | C++ (single `.wh.cpp` source file) |
 | Mod ID | `layout-keys` |
-| Version | 1.0.0 |
+| Version | 1.1.0 |
 | Licence | MIT |
 | Storage | Windhawk's mod settings |
 | Source | [`mods/layout-keys/layout-keys.wh.cpp`](https://github.com/Project-Graphite/windhawk-mods/blob/main/mods/layout-keys/layout-keys.wh.cpp) |

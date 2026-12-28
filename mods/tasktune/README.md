@@ -47,7 +47,7 @@ The overview and usage guide appear on Windhawk's **Details** tab. The complete 
 - **Animation:** smooth movement, visibility, album-art and text transitions.
 - **Context Menu:** items, order, icons, and repeat/shuffle behavior.
 
-When nothing is playing, **Open media app** launches **Default media app**, which defaults to `spotify:`.
+When nothing is playing, **Open media app** launches **App opened from the context menu**, which defaults to `spotify:`.
 Replace it with another URI, executable, full path, or `shell:AppsFolder` ID, or clear it to do nothing.
 
 Because the mod runs inside `explorer.exe`, test changes through Windhawk and keep another way to restart Explorer available while developing.

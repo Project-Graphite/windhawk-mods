@@ -2,7 +2,7 @@
 // @id              stack-switch
 // @name            StackSwitch
 // @description     A taskbar button that starts and stops your whole working set - apps, folders, editors, URLs and terminal commands - with per-item toggles, groups and profiles
-// @version         2.4.2
+// @version         2.5.0
 // @author          AmrMsCLL
 // @license         MIT
 // @github          https://github.com/AmrMsCLL
@@ -92,7 +92,7 @@ installed.
 | | **In profile ...** | one switch per profile |
 | Launch | **Window** | normal, minimised, maximised or hidden - see *Window state* |
 | | **Wait before starting** | a pause before this item, from 1 second to 1 minute |
-| | **Wait for this item to close** | the next item waits for this one to close |
+| | **Wait for item to close** | the next item waits for this one to close |
 | | **Launch even when already running** | otherwise a running item is skipped |
 | | **Run as administrator** | it then cannot be closed again from StackSwitch |
 | Display and tracking | **Subtitle** | the second line under the name. Empty shows the target |
@@ -249,7 +249,7 @@ Items launch top to bottom in the order they are listed.
 
 * **Wait before starting** pauses before one specific item.
 * A short 400 ms pause separates every pair of items.
-* **Wait until it exits** pauses the rest of the launch sequence until that
+* **Wait for item to close** pauses the rest of the launch sequence until that
   item closes. A terminal item set this way closes its window when the command
   finishes, so the wait can end; every other terminal item stays open.
 
@@ -266,7 +266,7 @@ Close works on exactly the same selection as Launch, in reverse order, so the
 things everything else depends on go down last.
 
 It asks each item's windows to close, waits up to 15 seconds, and only terminates
-a process when **Force close if an app does not exit** is on. It is off by
+a process when **Force close items still running** is on. It is off by
 default because it loses unsaved work.
 
 An item needs a process before it can be closed:
@@ -278,7 +278,7 @@ An item needs a process before it can be closed:
   running a dev server is usually `node.exe`, for instance, not the shell.
 * An item started as administrator cannot be closed from a normal Explorer, and
   a console window does not respond to a normal close request, so it requires
-  **Force close if an app does not exit**.
+  **Force close items still running**.
 
 ---
 
@@ -316,7 +316,7 @@ a terminal item are applied after the window appears, which has two consequences
 * the state is applied a moment after launch, so the window may flicker into view
   first
 
-**Wait until it exits** also skips `wt.exe`, which exits the instant it
+**Wait for item to close** also skips `wt.exe`, which exits the instant it
 hands the tab over. The shell is started directly so the wait tracks the shell
 itself; it can still open in Windows Terminal if that is your default terminal, and
 minimised or maximised is then not applied.
@@ -3960,7 +3960,7 @@ static void PaintAddRows(Surface& surface, const Palette& palette) {
     gp::Graphics& graphics = *surface.Graphics();
     const gp::Rect& list = g_layout.list;
     if (g_addRows.empty()) {
-        surface.RenderText(L"No app matches that search.", UiFont(-1), palette.textDim,
+        surface.RenderText(L"No apps match the search", UiFont(-1), palette.textDim,
                            list, kTextCenter);
     }
     for (size_t i = 0; i < g_addRows.size(); i++) {
@@ -4234,7 +4234,7 @@ static void PaintPanel() {
     } else if (g_rows.empty()) {
         surface.RenderText(total == 0
                                ? L"No items yet. Press + to add one."
-                               : L"Nothing matches that filter.",
+                               : L"Nothing matches the filter",
                            UiFont(-1), palette.textDim, g_layout.list, kTextCenter);
     }
 
@@ -5505,7 +5505,7 @@ static void BuildItemForm() {
                          choices.begin());
         },
         [](int choice) { g_itemDraft.delayMs = DelayChoices()[choice]; }));
-    rows.push_back(FormToggle(L"Wait for this item to close", &draft.wait));
+    rows.push_back(FormToggle(L"Wait for item to close", &draft.wait));
     rows.push_back(FormToggle(L"Launch even when already running", &draft.duplicate));
     rows.push_back(FormToggle(L"Run as administrator", &draft.admin));
 
