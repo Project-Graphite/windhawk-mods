@@ -7,9 +7,9 @@
 | Setting | Key | Choices | Used when empty |
 | :--- | :--- | :--- | :--- |
 | **Slot** | `slot` | Slot 1 to 9 | The entry's position in the list |
-| **Put here** | `kind` | The app named below, or the window you are using right now | The app named below |
+| **Window** | `kind` | The app named below, or the window you are using right now | The app named below |
 | **App name** | `name` | The name the Start menu shows, such as `Notepad` | The entry is skipped |
-| **Open it when it isn't running** | `open` | On or off | Off |
+| **Open app if needed** | `open` | On or off | Off |
 
 Keys are the setting paths under `layouts[n].apps[m]`.
 
@@ -34,12 +34,12 @@ The title tests cover apps hosted by another program, such as Store apps shown b
 
 ## Opening an app
 
-With **Open it when it isn't running** on, an app whose window is not found is opened from the Start menu:
+Enable **Open app if needed** to launch an app from the Start menu when LayoutKeys cannot find its window.
 
-1. The Start menu's app list is searched for an entry named exactly as **App name**; failing that, the first entry containing it.
+1. LayoutKeys looks for an exact match for **App name** in the Start menu. If none exists, it uses the first entry containing that name.
 2. That entry is opened as if it had been clicked.
 3. The slot is held, and the app's window is placed as soon as it appears. LayoutKeys waits up to 20 seconds.
-4. For 1.5 seconds after placing it, the window is placed again if the app moves it or replaces it, as apps that restore their last position or show a splash screen first do.
+4. For the next 1.5 seconds, LayoutKeys repositions the window if the app moves or replaces it, for example after a splash screen.
 
 An app running in the background with no window, such as one closed to the system tray, is not found. Opening it from the Start menu brings its window back, which is then placed.
 

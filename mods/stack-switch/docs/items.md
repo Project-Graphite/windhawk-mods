@@ -41,7 +41,7 @@ The item editor opens from **Create**, from the pencil next to an app, or from *
 | | **In profile ...** | One switch per profile |
 | Launch | **Window** | Normal, minimised, maximised or hidden. See [Window state](launching-and-closing.md#window-state) |
 | | **Wait before starting** | A pause before this item, from 1 second to 1 minute |
-| | **Hold the launch until it exits** | The next item waits for this one to close |
+| | **Wait for item to close** | The next item waits for this one to close |
 | | **Launch even when already running** | Otherwise a running item is skipped |
 | | **Run as administrator** | The item then cannot be closed from StackSwitch |
 | Display and tracking | **Subtitle** | The second line under the name. Empty shows the target |

@@ -2,7 +2,7 @@
 // @id              layout-keys
 // @name            LayoutKeys
 // @description     Press a shortcut to arrange your windows side by side, stacked, in a grid or around one large window, on any screen
-// @version         1.0.0
+// @version         1.1.0
 // @author          AmrMsCLL
 // @license         MIT
 // @github          https://github.com/AmrMsCLL
@@ -29,8 +29,8 @@ Two layouts are set up when you install it:
 
 | Shortcut | What it does |
 | --- | --- |
-| `Ctrl+Alt+Shift+2` | The two windows you used last on the screen under the mouse, in halves |
-| `Ctrl+Alt+Shift+3` | The three windows you used last on that screen, in thirds |
+| `Ctrl+Alt+Shift+2` | Arranges the two most recent windows on the screen under the mouse into halves |
+| `Ctrl+Alt+Shift+3` | Arranges the three most recent windows on that screen into thirds |
 
 On a wide screen they sit side by side; on a tall screen they are stacked.
 
@@ -40,7 +40,7 @@ On a wide screen they sit side by side; on a tall screen they are stacked.
 
 Open the **Settings** tab, press **Add new item** under **Layouts** and pick:
 
-* **Shortcut keys** and **Shortcut key** - the shortcut, such as `Ctrl+Alt+Shift`
+* **Modifier keys** and **Shortcut key** - the shortcut, such as `Ctrl+Alt+Shift`
   and `4`.
 * **Screen** - the screen under the mouse, the screen of the window you are
   using, the main screen, the first tall or wide screen, or a numbered screen,
@@ -64,13 +64,12 @@ that screen. To put a particular app in a slot, add it under **Apps in this
 layout**:
 
 * **Slot** - where it goes.
-* **Put here** - a specific app, or the window you are using right now, wherever
-  it is.
+* **Window** - a specific app, or the active window from any screen.
 * **App name** - the name the Start menu shows for it, such as `Notepad`,
   `File Explorer` or `Calculator`.
-* **Open it when it isn't running** - starts the app from the Start menu and
-  places it as soon as its window appears. This also brings back an app that is
-  hidden in the system tray.
+* **Open app if needed** - starts the app from the Start menu and places it
+  as soon as its window appears. This also restores apps hidden in the system
+  tray.
 
 ### Example: a reference screen
 
@@ -112,8 +111,8 @@ view of whatever was used last there.
       $name: Name
       $description: Optional, to tell your layouts apart
     - modifiers: ctrl+alt+shift
-      $name: Shortcut keys
-      $description: The keys held down with the shortcut key
+      $name: Modifier keys
+      $description: Hold these keys while pressing the shortcut key
       $options:
       - ctrl+alt+shift: Ctrl + Alt + Shift
       - ctrl+alt: Ctrl + Alt
@@ -272,7 +271,7 @@ view of whatever was used last there.
     - apps:
       - - slot: "1"
           $name: Slot
-          $description: Slots are numbered top to bottom, left to right; slot 1 is the large window
+          $description: Slots run from top to bottom, then left to right. Slot 1 is the large window
           $options:
           - "1": Slot 1
           - "2": Slot 2
@@ -284,7 +283,7 @@ view of whatever was used last there.
           - "8": Slot 8
           - "9": Slot 9
         - kind: app
-          $name: Put here
+          $name: Window
           $options:
           - app: The app named below
           - active: The window you are using right now
@@ -292,7 +291,7 @@ view of whatever was used last there.
           $name: App name
           $description: The name the Start menu shows, such as Notepad. Leave it empty to skip this item
         - open: true
-          $name: Open it when it isn't running
+          $name: Open app if needed
       $name: Apps in this layout
       $description: >-
         Optional. Slots without an app here take the windows you used most

@@ -5,7 +5,7 @@ The audio app settings control how TaskTune shows apps that play sound without p
 | Key | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `AudioAppSettings.enableAudioApps` | boolean | `true` | Show apps that play sound without media info. Shows the active audio app when no media session exists. |
-| `AudioAppSettings.audioAppsRequireSound` | boolean | `true` | Only while the app is actually making sound. Excludes silent apps with open audio streams. |
+| `AudioAppSettings.audioAppsRequireSound` | boolean | `true` | Only show apps playing sound. Excludes silent apps with open audio streams. |
 | `AudioAppSettings.audioAppSubtitle` | string | `Playing audio` | Second line for these apps. Supports %app% and %volume%. Leave blank for automatic detection. |
 | `AudioAppSettings.audioAppShowIcon` | boolean | `true` | Use the app icon as the album art. |
 | `AudioAppSettings.audioAppIgnore` | string | `explorer;SystemSettings;ShellExperienceHost;TextInputHost;ApplicationFrameHost` | Never show these processes (separate with ; ). |

@@ -17,7 +17,7 @@ The gear in the panel opens the Settings page. Edits apply when **Save** is pres
 | `showTrayIcon` | boolean | `false` | **Also show a tray icon** |
 | `showOnSecondaryTaskbars` | boolean | `false` | **Show on secondary taskbars** |
 | `confirmBeforeClose` | boolean | `true` | **Confirm before closing** |
-| `forceCloseAfterGrace` | boolean | `false` | **Force close if it will not shut down**. Terminates a process that is still running 15 seconds after its windows were asked to close |
+| `forceCloseAfterGrace` | boolean | `false` | **Force close items still running**. Terminates a process that is still running 15 seconds after its windows were asked to close |
 | `autoRunProfile` | string | empty (**None**) | **Profile to launch**. A profile launched after sign-in. See [Sign-in launch](launching-and-closing.md#sign-in-launch) |
 
 Invalid `buttonPosition` and `buttonStyle` values fall back to their defaults.

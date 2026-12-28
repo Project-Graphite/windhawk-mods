@@ -19,7 +19,7 @@ The panel is the launcher window opened by the StackSwitch taskbar button; it li
 | Profile chips | One click turns on exactly the items carrying that profile name and turns off everything else. `All` resets every toggle to its **On by default** value |
 | Search box | Filters on name, group, subtitle and target as you type. The small x clears it |
 | Group heading | Click to collapse or expand (remembered). The word on the right toggles every item in the group: if any item is off it turns all on, otherwise it turns all off |
-| Item name | Launches that one item immediately, whatever its toggle says |
+| Item name | Launches the item immediately, even if it is off |
 | Item toggle | Includes or excludes the item from **Launch** and **Close**. The state survives reboots |
 | Green dot | The item's process is running |
 | Footer icons | Left to right: select all, select none, refresh the running dots, **+** (add an item) |

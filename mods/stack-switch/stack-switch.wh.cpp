@@ -2,7 +2,7 @@
 // @id              stack-switch
 // @name            StackSwitch
 // @description     A taskbar button that starts and stops your whole working set - apps, folders, editors, URLs and terminal commands - with per-item toggles, groups and profiles
-// @version         2.4.2
+// @version         2.5.0
 // @author          AmrMsCLL
 // @license         MIT
 // @github          https://github.com/AmrMsCLL
@@ -16,8 +16,9 @@
 /*
 # StackSwitch
 
-A button on the taskbar that opens a launcher panel. Tick what you want, press
-**Launch**, and it all comes up in order. Press **Close** and it goes back down.
+A taskbar button that opens a launcher panel. Select the items you want, press
+**Launch** to start them in order, or **Close** to shut them down in reverse
+order.
 
 ---
 
@@ -66,7 +67,7 @@ next to it to open it in the item editor first. `Up` / `Down` and `Enter` work t
 and `Ctrl+Enter` opens the highlighted app in the editor.
 
 Apps are saved by their Start menu ID rather than a file path, so an item keeps
-working when the app updates itself or moves to a new version folder. The process
+working when the app updates or moves to a new version folder. The process
 to track is filled in too, so the running dot and **Close** work straight away -
 for a Store app only when it was running at the time.
 
@@ -91,7 +92,7 @@ installed.
 | | **In profile ...** | one switch per profile |
 | Launch | **Window** | normal, minimised, maximised or hidden - see *Window state* |
 | | **Wait before starting** | a pause before this item, from 1 second to 1 minute |
-| | **Hold the launch until it exits** | the next item waits for this one to close |
+| | **Wait for item to close** | the next item waits for this one to close |
 | | **Launch even when already running** | otherwise a running item is skipped |
 | | **Run as administrator** | it then cannot be closed again from StackSwitch |
 | Display and tracking | **Subtitle** | the second line under the name. Empty shows the target |
@@ -213,7 +214,7 @@ until the day you want it.
 dots, and **+** to add an item.
 
 **Close N** - closes the selected items that are currently running, in reverse
-order. The number is how many are up.
+order. The number shows how many are running.
 
 **Launch N** - launches every selected item, top to bottom. The number is how many
 are selected.
@@ -248,7 +249,7 @@ Items launch top to bottom in the order they are listed.
 
 * **Wait before starting** pauses before one specific item.
 * A short 400 ms pause separates every pair of items.
-* **Hold the launch until it exits** holds the rest of the sequence until that
+* **Wait for item to close** pauses the rest of the launch sequence until that
   item closes. A terminal item set this way closes its window when the command
   finishes, so the wait can end; every other terminal item stays open.
 
@@ -265,20 +266,19 @@ Close works on exactly the same selection as Launch, in reverse order, so the
 things everything else depends on go down last.
 
 It asks each item's windows to close, waits up to 15 seconds, and only terminates
-a process when **Force close if it will not shut down** is on. It is off by
+a process when **Force close items still running** is on. It is off by
 default because it loses unsaved work.
 
 An item needs a process before it can be closed:
 
-* VS Code items, and app items whose target is an `.exe`, resolve one on their
-  own. An app item pointing at a shortcut, a document or a Store app ID needs
-  **Process to track** in the editor. Apps added with **+** usually have it filled
-  in for you.
+* VS Code items and `.exe` app items resolve their process automatically. Items
+  pointing at a shortcut, document or Store app ID need **Process to track** in
+  the editor. Apps added with **+** usually have it filled in automatically.
 * Terminal and background commands need **Process to track** too. A terminal
   running a dev server is usually `node.exe`, for instance, not the shell.
 * An item started as administrator cannot be closed from a normal Explorer, and
-  a console window has nothing to close politely - that one needs **Force close
-  if it will not shut down**.
+  a console window does not respond to a normal close request, so it requires
+  **Force close items still running**.
 
 ---
 
@@ -316,7 +316,7 @@ a terminal item are applied after the window appears, which has two consequences
 * the state is applied a moment after launch, so the window may flicker into view
   first
 
-**Hold the launch until it exits** also skips `wt.exe`, which exits the instant it
+**Wait for item to close** also skips `wt.exe`, which exits the instant it
 hands the tab over. The shell is started directly so the wait tracks the shell
 itself; it can still open in Windows Terminal if that is your default terminal, and
 minimised or maximised is then not applied.
@@ -3441,7 +3441,7 @@ static void RunLaunchSequence(const std::vector<int>& indices) {
 
         LaunchPlan plan;
         if (!BuildLaunchPlan(item, plan)) {
-            SetStatusText(L"Could not resolve " + item.name);
+            SetStatusText(L"Could not find target for " + item.name);
             ReportProgress();
             continue;
         }
@@ -3512,7 +3512,7 @@ static void RunShutdownSequence(const std::vector<int>& indices) {
 
         std::wstring process = ResolveProcessName(item);
         if (process.empty()) {
-            SetStatusText(item.name + L" has no process name");
+            SetStatusText(L"No process set for " + item.name);
             ReportProgress();
             continue;
         }
@@ -3960,7 +3960,7 @@ static void PaintAddRows(Surface& surface, const Palette& palette) {
     gp::Graphics& graphics = *surface.Graphics();
     const gp::Rect& list = g_layout.list;
     if (g_addRows.empty()) {
-        surface.RenderText(L"No app matches that search.", UiFont(-1), palette.textDim,
+        surface.RenderText(L"No apps match the search", UiFont(-1), palette.textDim,
                            list, kTextCenter);
     }
     for (size_t i = 0; i < g_addRows.size(); i++) {
@@ -4161,7 +4161,7 @@ static void PaintPanel() {
     swprintf_s(subtitle, L"%d of %d selected  ·  %d running", selected, total,
                runningSelected);
     surface.RenderText(g_view == PanelView::Form  ? g_formSubtitle
-                       : g_view == PanelView::Add ? L"Pick an app to add it, or create something"
+                       : g_view == PanelView::Add ? L"Choose an app or create a new item"
                                                   : std::wstring(subtitle),
                        UiFont(-2), palette.textDim,
                        gp::Rect(g_layout.header.X + pad, g_layout.header.Y + Scale(29),
@@ -4234,7 +4234,7 @@ static void PaintPanel() {
     } else if (g_rows.empty()) {
         surface.RenderText(total == 0
                                ? L"No items yet. Press + to add one."
-                               : L"Nothing matches that filter.",
+                               : L"Nothing matches the filter",
                            UiFont(-1), palette.textDim, g_layout.list, kTextCenter);
     }
 
@@ -4395,7 +4395,7 @@ static void PaintPanel() {
                        g_hover.kind == HitKind::PageSave,
                        g_pressed.kind == HitKind::PageSave);
     } else if (g_view == PanelView::Add) {
-        surface.RenderText(L"Click to add  ·  pencil to customise first", UiFont(-3),
+        surface.RenderText(L"Click to add or use the pencil to edit", UiFont(-3),
                            palette.textDim,
                            gp::Rect(g_layout.footer.X + pad, g_layout.footer.Y,
                                     g_layout.launchButton.X - g_layout.footer.X - pad * 2,
@@ -4811,7 +4811,7 @@ static void ShowGroupMenu(int rowIndex, POINT clientPoint) {
     ShowMenu(
         {
             {IsGroupCollapsed(group) ? L"Expand" : L"Collapse", kGroupMenuCollapse},
-            {L"Toggle every item", kGroupMenuToggleAll},
+            {L"Toggle all items", kGroupMenuToggleAll},
             {},
             {L"Move group up", kGroupMenuMoveUp},
             {L"Move group down", kGroupMenuMoveDown},
@@ -5242,7 +5242,7 @@ static void BuildSettingsForm() {
     g_formRows = {
         FormHeading(L"Panel"),
         FormText(L"Title", L"Workspace", &draft.panelTitle),
-        FormText(L"Profiles", L"Comma separated: daily, full", &g_settingsDraftProfiles),
+        FormText(L"Profiles", L"Separate with commas", &g_settingsDraftProfiles),
         FormToggle(L"Compact rows", &draft.compactRows),
         FormHeading(L"Taskbar button"),
         FormChoice(
@@ -5258,7 +5258,7 @@ static void BuildSettingsForm() {
         FormToggle(L"Show on secondary taskbars", &draft.showOnSecondaryTaskbars),
         FormHeading(L"Closing"),
         FormToggle(L"Confirm before closing", &draft.confirmBeforeClose),
-        FormToggle(L"Force close if it will not shut down", &draft.forceCloseAfterGrace),
+        FormToggle(L"Force close items still running", &draft.forceCloseAfterGrace),
         FormHeading(L"Sign-in"),
         FormChoice(
             L"Profile to launch", AutoRunChoices,
@@ -5505,17 +5505,17 @@ static void BuildItemForm() {
                          choices.begin());
         },
         [](int choice) { g_itemDraft.delayMs = DelayChoices()[choice]; }));
-    rows.push_back(FormToggle(L"Hold the launch until it exits", &draft.wait));
+    rows.push_back(FormToggle(L"Wait for item to close", &draft.wait));
     rows.push_back(FormToggle(L"Launch even when already running", &draft.duplicate));
     rows.push_back(FormToggle(L"Run as administrator", &draft.admin));
 
     rows.push_back(FormHeading(L"Display and tracking"));
-    rows.push_back(FormText(L"Subtitle", L"Shows the target", &draft.subtitle));
+    rows.push_back(FormText(L"Subtitle", L"Defaults to target", &draft.subtitle));
     FormRow icon = FormText(L"Icon", L"E768, an emoji or a file", &draft.icon);
     icon.actionGlyph = L"\uE838";
     icon.action = [] { BrowseInto(&g_itemDraft.icon, false); };
     rows.push_back(std::move(icon));
-    rows.push_back(FormText(L"Process to track", L"For the dot and Close: node.exe",
+    rows.push_back(FormText(L"Process to track", L"Process name, e.g. node.exe",
                             &draft.process));
     g_formRows = std::move(rows);
 }
@@ -5589,7 +5589,7 @@ static void OpenItemPage(const ItemFields& fields, int panelIndex) {
     g_itemDraft.icon = parsed.icon;
     bool adding = panelIndex < 0;
     OpenForm(adding ? L"New item" : L"Edit item",
-             adding ? L"An empty name is taken from the target"
+             adding ? L"Leave blank to use the target name"
                     : L"Changes apply when you press Save",
              adding ? L"Add" : L"Save", BuildItemForm, SaveItemDraft);
 }
@@ -5758,7 +5758,7 @@ static void ShowItemMenu(int rowIndex, POINT clientPoint) {
     }
     if (profiles.empty()) {
         profileMenu.children.push_back(
-            {L"No profiles yet - add them in Settings", 0, false, true});
+            {L"Add profiles in Settings", 0, false, true});
     }
 
     std::vector<MenuEntry> entries;
